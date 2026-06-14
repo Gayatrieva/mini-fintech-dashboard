@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS tokens ───────────────────────────────────────── */
+:root {
+  --bg:           #07090F;
+  --surface:      #0C1120;
+  --card:         #111827;
+  --card-hover:   #151F32;
+  --border:       #1E2D45;
+  --border-light: #263348;
+  --accent:       #5B4EFF;
+  --accent-light: #7B6EFF;
+  --accent-glow:  rgba(91,78,255,0.18);
+  --income:       #00C48C;
+  --expense:      #FF4D6D;
+  --text:         #EEF2FF;
+  --muted:        #6B7FA3;
+  --dim:          #3A4A63;
+  --modal-bg:     rgba(5,8,16,0.82);
+}
+
+/* ── Reset & base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+* { scrollbar-width: thin; scrollbar-color: var(--border) var(--bg); }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: var(--bg); }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Dashboard shell ──────────────────────────────────── */
+.dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+/* ── Middle grid ──────────────────────────────────────── */
+.dashboard-middle {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+.dashboard-chart   { grid-column: 1; grid-row: 1 / 3; }
+.dashboard-insight { grid-column: 2; grid-row: 1; }
+.dashboard-form    { grid-column: 2; grid-row: 2; }
+
+/* ── Glass card ───────────────────────────────────────── */
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  transition: border-color 0.2s;
+}
+.glass-card:hover { border-color: var(--border-light); }
+
+/* ── Add button ───────────────────────────────────────── */
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  white-space: nowrap;
+}
+.btn-add:hover {
+  background: var(--accent-light);
+  box-shadow: 0 0 0 6px var(--accent-glow);
+}
+
+/* ── Modal overlay ────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  animation: fadeIn 0.15s ease;
+}
+
+.modal-card {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--accent-glow);
+  animation: slideUp 0.2s ease;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ── Summary card accent tops ─────────────────────────── */
+.summary-card-income  { border-top: 2px solid var(--income); }
+.summary-card-expense { border-top: 2px solid var(--expense); }
+.summary-card-balance-pos { border-top: 2px solid var(--income); }
+.summary-card-balance-neg { border-top: 2px solid var(--expense); }
+.summary-card-category { border-top: 2px solid var(--accent); }
+
+/* ── Insight left borders ─────────────────────────────── */
+.insight-warning { border-left: 3px solid #F59E0B; background: linear-gradient(90deg, rgba(245,158,11,0.06) 0%, transparent 60%); }
+.insight-success { border-left: 3px solid var(--income); background: linear-gradient(90deg, rgba(0,196,140,0.06) 0%, transparent 60%); }
+.insight-info    { border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(91,78,255,0.06) 0%, transparent 60%); }
+
+/* ── Category badge ───────────────────────────────────── */
+.cat-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(30,45,69,0.6);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ── Mobile ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .dashboard { padding: 16px 12px 48px; }
+  .dashboard-middle {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .dashboard-form    { grid-column: 1; grid-row: 1; }
+  .dashboard-insight { grid-column: 1; grid-row: 2; }
+  .dashboard-chart   { grid-column: 1; grid-row: 3; }
+}
